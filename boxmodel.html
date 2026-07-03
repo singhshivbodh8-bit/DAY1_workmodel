@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fixed CSS Layout</title>
+    <style>
+        /* Base page styling for better visualization */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding-top: 70px; /* Prevents fixed top-bar from covering content */
+            background-color: #f5f5f5;
+        }
+
+        /* --- POSITION RULES --- */
+
+        nav a {
+            display: inline-block;   /* now padding & margins work on links */
+            padding: 10px 15px;
+        }
+
+        /* A banner pinned to the top while scrolling */
+        .top-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: navy;
+            color: white;
+            z-index: 100;
+        }
+
+        /* A badge nudged onto the corner of a card */
+        .card {
+            position: relative;   /* the anchor */
+            background: white;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        .badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: crimson;
+            color: white;
+            padding: 4px 8px;
+            font-size: 12px;
+            border-radius: 3px;
+        }
+
+        /* --- DISPLAY RULES --- */
+
+        .menu {
+            display: flex;
+            justify-content: space-between;   /* spread links across the bar */
+            align-items: center;              /* vertically centre them */
+            gap: 20px;
+            padding: 15px;
+            background: #222;
+        }
+
+        .menu a {
+            color: white;
+            text-decoration: none;
+        }
+
+        /* Three equal columns that wrap on small screens */
+        .cards {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            padding: 20px;
+        }
+
+        .cards .card {
+            flex: 1;   /* each takes an equal share */
+            min-width: 250px; /* ensures a clean layout when wrapping */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <nav class="menu">
+            <div><strong>Logo</strong></div>
+            <div>
+                <a href="#">Home</a>
+                <a href="#">About</a>
+                <a href="#">Contact</a>
+            </div>
+        </nav>
+    </div>
+
+    <main class="cards">
+        <div class="card">
+            <span class="badge">New</span>
+            <h3>Card Component One</h3>
+            <p>This card demonstrates absolute positioning. The badge is locked to the top right corner because its parent (.card) is set to relative.</p>
+        </div>
+        
+        <div class="card">
+            <h3>Card Component Two</h3>
+            <p>Because of <code>flex: 1</code>, all three cards in this row adapt seamlessly to split the available screen width evenly.</p>
+        </div>
+        
+        <div class="card">
+            <span class="badge">Hot</span>
+            <h3>Card Component Three</h3>
+            <p>If you resize your browser or look at this on a smartphone, <code>flex-wrap: wrap</code> will stack these cards cleanly.</p>
+        </div>
+    </main>
+
+</body>
+</html>
